@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Dr. M. Azam Samore · ENT Clinic Chakwal | Modern ENT Specialist</title>
+    <!-- Font Awesome 6 + Google Fonts (modern pairing) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: #f2f5fb;
+            color: #172c3c;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        /* Modern color palette – deep indigo, electric blue, vibrant coral, soft glass */
+        :root {
+            --primary-deep: #1A2E45;        /* rich navy */
+            --primary-electric: #3D7EA6;     /* medium blue */
+            --accent-coral: #FF6B5C;          /* vibrant coral */
+            --glass-white: rgba(255, 255, 255, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --card-bg: #FFFFFFE0;
+            --soft-bg: #F0F7FF;
+            --shadow-lg: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+            --shadow-glass: 0 20px 40px -10px rgba(61, 126, 166, 0.2);
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 5%;
+        }
+
+        /* ===== MODERN ANIMATIONS ===== */
+        @keyframes floatIn {
+            0% { opacity: 0; transform: translateY(30px) scale(0.98); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @keyframes slideInRight {
+            0% { opacity: 0; transform: translateX(40px); }
+            100% { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes glassReveal {
+            0% { opacity: 0; backdrop-filter: blur(0px); }
+            100% { opacity: 1; backdrop-filter: blur(10px); }
+        }
+
+        .section {
+            opacity: 0;
+            animation: floatIn 0.8s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+            animation-timeline: view();
+            animation-range: entry 0% entry 25%;
+        }
+
+        .animate-card {
+            transition: all 0.3s cubic-bezier(0.15, 0.85, 0.35, 1);
+        }
+
+        .animate-card:hover {
+            transform: translateY(-8px) scale(1.02);
+        }
+
+        /* ===== MODERN GLASS HEADER (smaller) ===== */
+        .header {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 0.6rem 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.03);
+        }
+
+        .logo h1 {
+            color: var(--primary-deep);
+            font-size: 1.7rem;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .logo h1 span {
+            color: var(--accent-coral);
+            font-weight: 500;
+            font-size: 1rem;
+            display: block;
+            letter-spacing: -0.01em;
+        }
+
+        .logo p {
+            color: #5a6f82;
+            font-size: 0.8rem;
+            font-weight: 400;
+            margin-top: 2px;
+        }
+
+        /* modern menu toggle (neomorphic) */
+        .menu-toggle {
+            display: none;
+            background: var(--primary-deep);
+            color: white;
+            font-size: 1.6rem;
+            padding: 0.4rem 1.2rem;
+            border-radius: 60px;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 10px 20px -8px var(--primary-deep);
+            transition: 0.2s;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .nav-menu a {
+            color: var(--primary-deep);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.05rem;
+            padding: 0.3rem 0;
+            position: relative;
+            transition: 0.2s;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-coral);
+            transition: width 0.25s ease;
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        /* hero modern */
+        .hero {
+            background: radial-gradient(circle at 80% 30%, #D9E9FF, #BDDCFA);
+            padding: 3rem 5%;
+            border-radius: 0 0 4rem 4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 2.5rem;
+        }
+
+        .hero-text {
+            flex: 1 1 350px;
+        }
+
+        .hero-text .badge {
+            background: var(--accent-coral);
+            color: white;
+            padding: 0.4rem 1.8rem;
+            border-radius: 60px;
+            display: inline-block;
+            margin-bottom: 1.2rem;
+            font-weight: 600;
+            font-size: 0.9rem;
+            box-shadow: 0 10px 18px -8px #FF6B5C;
+        }
+
+        .hero-text h2 {
+            font-size: 3.2rem;
+            color: var(--primary-deep);
+            line-height: 1.1;
+        }
+
+        .hero-text .highlight {
+            color: var(--accent-coral);
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            color: #2f4d66;
+            margin: 1.5rem 0 2rem;
+            max-width: 520px;
+        }
+
+        .cta-btn {
+            background: var(--primary-deep);
+            color: white;
+            border: none;
+            padding: 1rem 2.8rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 60px;
+            box-shadow: 0 18px 25px -10px #1A2E45;
+            cursor: pointer;
+            transition: 0.25s;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .cta-btn:hover {
+            background: #253e59;
+            transform: scale(1.03);
+            box-shadow: 0 25px 30px -8px #1A2E45;
+        }
+
+        .hero-image {
+            flex: 1 1 280px;
+            text-align: center;
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 380px;
+            border-radius: 40% 60% 40% 60% / 50% 40% 60% 50%;
+            box-shadow: var(--shadow-lg);
+            border: 6px solid rgba(255,255,255,0.6);
+            aspect-ratio: 1/1;
+            object-fit: cover;
+        }
+
+        /* section titles modern */
+        .section-title {
+            text-align: center;
+            font-size: 2.6rem;
+            color: var(--primary-deep);
+            margin: 2.8rem 0 2rem;
+        }
+
+        .section-title span {
+            color: var(--accent-coral);
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title span::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--accent-coral), transparent);
+            border-radius: 4px;
+        }
+
+        /* about modern card */
+        .about-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2.5rem;
+            background: var(--card-bg);
+            backdrop-filter: blur(8px);
+            border-radius: 3rem;
+            padding: 2.5rem;
+            box-shadow: var(--shadow-glass);
+            border: 1px solid var(--glass-border);
+        }
+
+        .about-img {
+            flex: 1 1 260px;
+            text-align: center;
+        }
+
+        .about-img img {
+            width: 100%;
+            max-width: 300px;
+            border-radius: 2rem 4rem 2rem 4rem;
+            border: 6px solid white;
+            box-shadow: 0 25px 30px -12px #3D7EA6;
+            aspect-ratio: 1/1;
+            object-fit: cover;
+        }
+
+        .about-text h3 {
+            font-size: 2.3rem;
+            color: var(--primary-deep);
+        }
+
+        .about-text h4 {
+            font-size: 1.5rem;
+            color: var(--primary-electric);
+            margin: 0.3rem 0 1rem;
+        }
+
+        .qual-list {
+            list-style: none;
+            margin-top: 1.5rem;
+        }
+
+        .qual-list li {
+            margin: 0.9rem 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 500;
+        }
+
+        .qual-list i {
+            color: var(--accent-coral);
+            font-size: 1.4rem;
+            width: 30px;
+        }
+
+        /* services - modern gradient cards */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2.5rem 0;
+        }
+
+        .service-card {
+            background: linear-gradient(145deg, #FFFFFF, #F3F9FF);
+            padding: 2.5rem 1.8rem;
+            border-radius: 2.5rem;
+            box-shadow: 0 20px 35px -10px rgba(61,126,166,0.15);
+            text-align: center;
+            transition: 0.25s ease-out;
+            border: 1px solid rgba(255,255,255,0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, var(--primary-electric), var(--accent-coral));
+            opacity: 0;
+            transition: 0.3s;
+        }
+
+        .service-card:hover::before {
+            opacity: 1;
+        }
+
+        .service-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 35px 45px -12px #3D7EA6;
+        }
+
+        .service-icon {
+            font-size: 4rem;
+            color: var(--primary-electric);
+            margin-bottom: 1rem;
+            filter: drop-shadow(0 8px 12px #B0D0EE);
+        }
+
+        /* conditions modern pills */
+        .conditions {
+            background: rgba(255,255,255,0.6);
+            backdrop-filter: blur(8px);
+            border-radius: 4rem;
+            padding: 2.5rem;
+            margin: 3rem 0;
+        }
+
+        .conditions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.2rem;
+            margin-top: 2rem;
+        }
+
+        .condition-item {
+            background: white;
+            padding: 1.2rem 1rem;
+            border-radius: 2rem;
+            text-align: center;
+            font-weight: 600;
+            color: var(--primary-deep);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.02);
+            border: 1px solid #E2F0FF;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .condition-item i {
+            color: var(--accent-coral);
+        }
+
+        .condition-item:hover {
+            background: var(--primary-deep);
+            color: white;
+            transform: scale(1.03);
+        }
+
+        .condition-item:hover i {
+            color: white;
+        }
+
+        /* stats modern */
+        .stats-modern {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+            background: white;
+            padding: 2.5rem;
+            border-radius: 3rem;
+            box-shadow: var(--shadow-glass);
+        }
+
+        .stat-item {
+            text-align: center;
+            min-width: 150px;
+        }
+
+        .stat-number {
+            font-size: 3.2rem;
+            font-weight: 700;
+            color: var(--primary-deep);
+            line-height: 1;
+        }
+
+        .stat-label {
+            color: #4b6f88;
+        }
+
+        /* testimonials modern */
+        .testimonials {
+            background: transparent;
+            padding: 2rem 0;
+        }
+
+        .testi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .testi-card {
+            background: rgba(255,255,255,0.7);
+            backdrop-filter: blur(10px);
+            padding: 2.2rem;
+            border-radius: 2.5rem;
+            box-shadow: 0 25px 40px -15px #accfe8;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .testi-card .fa-quote-left {
+            color: var(--accent-coral);
+            font-size: 2.2rem;
+            opacity: 0.5;
+        }
+
+        .testi-footer {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .testi-footer img {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid white;
+            box-shadow: 0 8px 12px rgba(0,0,0,0.05);
+        }
+
+        /* contact modern glass */
+        .contact-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            background: rgba(255,255,255,0.65);
+            backdrop-filter: blur(12px);
+            border-radius: 3rem;
+            padding: 2.5rem;
+            box-shadow: var(--shadow-glass);
+            border: 1px solid rgba(255,255,255,0.4);
+        }
+
+        .info-line {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            margin: 1.2rem 0;
+            word-break: break-word;
+        }
+
+        .info-line i {
+            width: 48px;
+            height: 48px;
+            background: var(--primary-deep);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            box-shadow: 0 10px 15px -5px #1A2E45;
+        }
+
+        .map-placeholder {
+            background: rgba(61,126,166,0.1);
+            backdrop-filter: blur(4px);
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            text-align: center;
+            border: 1px dashed var(--primary-electric);
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border: 2px solid rgba(61,126,166,0.2);
+            border-radius: 60px;
+            font-size: 1rem;
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(4px);
+            transition: 0.2s;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            border-color: var(--accent-coral);
+            outline: none;
+            box-shadow: 0 0 0 4px #FF6B5C30;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, var(--primary-deep), #2B5470);
+            color: white;
+            border: none;
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            border-radius: 60px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            width: 100%;
+            max-width: 240px;
+            box-shadow: 0 15px 20px -8px #1A2E45;
+        }
+
+        .submit-btn:hover {
+            background: linear-gradient(135deg, #253e59, #1A2E45);
+            transform: scale(1.02);
+        }
+
+        /* footer modern */
+        .footer {
+            background: var(--primary-deep);
+            color: #e2edf7;
+            padding: 2.5rem 5% 1.5rem;
+            border-radius: 4rem 4rem 0 0;
+            margin-top: 4rem;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1.3rem;
+            margin: 1.5rem 0;
+        }
+
+        .social-icons a {
+            color: white;
+            background: #305f80;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transition: 0.2s;
+        }
+
+        .social-icons a:hover {
+            background: var(--accent-coral);
+            transform: translateY(-5px) rotate(5deg);
+        }
+
+        /* mobile responsive */
+        @media screen and (max-width: 800px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-menu {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                background: rgba(255,255,255,0.9);
+                backdrop-filter: blur(20px);
+                padding: 1.5rem;
+                border-radius: 2rem;
+                margin-top: 1rem;
+                border: 1px solid rgba(255,255,255,0.5);
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .hero-text h2 {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2.2rem;
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+            .logo h1 {
+                font-size: 1.4rem;
+            }
+            .cta-btn {
+                padding: 0.8rem 2rem;
+            }
+            .submit-btn {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- modern glass header (smaller) -->
+<header class="header">
+    <div class="logo">
+        <h1>Dr. Azam Samore <span>ENT Specialist, Chakwal</span></h1>
+        <p>Top ENT Doctor · Best ENT Clinic</p>
+    </div>
+    <div class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></div>
+    <nav class="nav-menu" id="navMenu">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#conditions">Conditions</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <!-- hero section (modern) -->
+    <section id="home" class="hero section">
+        <div class="hero-content">
+            <div class="hero-text">
+                <div class="badge"><i class="fas fa-microscope"></i> MBBS, FCPS (ENT) · 16+ yrs</div>
+                <h2>Expert ENT Care <span class="highlight">Beyond Expectations</span></h2>
+                <p>Dr. Muhammad Azam Samore – the most recommended ENT specialist in Chakwal. Advanced diagnosis & treatment.</p>
+                <a href="#contact" class="cta-btn"><i class="fas fa-calendar-alt"></i> Consult Now</a>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=400&auto=format&fit=crop" alt="Dr. Azam Samore" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22400%22%20height%3D%22400%22%3E%3Crect%20width%3D%22400%22%20height%3D%22400%22%20fill%3D%22%233D7EA6%22%2F%3E%3Ctext%20x%3D%2270%22%20y%3D%22220%22%20fill%3D%22%23ffffff%22%20font-size%3D%2230%22%3EDr.Azam%3C%2Ftext%3E%3C%2Fsvg%3E'">
+            </div>
+        </div>
+    </section>
+
+    <!-- about modern -->
+    <section id="about" class="section">
+        <h2 class="section-title">Meet <span>Dr. Azam</span></h2>
+        <div class="about-grid">
+            <div class="about-img">
+                <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&auto=format&fit=crop" alt="Dr. Azam Samore" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22400%22%20height%3D%22400%22%3E%3Crect%20width%3D%22400%22%20height%3D%22400%22%20fill%3D%22%23FF6B5C%22%2F%3E%3C%2Fsvg%3E'">
+            </div>
+            <div class="about-text">
+                <h3>Dr. Muhammad Azam Samore</h3>
+                <h4>MBBS, FCPS (Otorhinolaryngology)</h4>
+                <p>With over 16 years of experience, Dr. Samore is renowned for precise diagnosis and successful outcomes in ear, nose and throat disorders. He has worked at leading hospitals and now runs his own state-of-the-art ENT clinic in Chakwal.</p>
+                <ul class="qual-list">
+                    <li><i class="fas fa-check-circle"></i> Gold Medalist · Rawalpindi Medical College</li>
+                    <li><i class="fas fa-check-circle"></i> FCPS (ENT) from CPSP</li>
+                    <li><i class="fas fa-check-circle"></i> Ex-Head of ENT, DHQ Hospital Chakwal</li>
+                    <li><i class="fas fa-check-circle"></i> Specialist in Endoscopic Sinus Surgery</li>
+                </ul>
+                <div style="display:flex; gap:1rem; margin-top:2rem;">
+                    <span style="background:#3D7EA6; color:white; padding:0.5rem 2rem; border-radius:60px;">PMDC verified</span>
+                    <span style="background:#FF6B5C; color:white; padding:0.5rem 2rem; border-radius:60px;">Top ENT Doctor</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- services modern -->
+    <section id="services" class="section">
+        <h2 class="section-title">Specialized <span>ENT Services</span></h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <i class="fas fa-ear-listen service-icon"></i>
+                <h3>Otology (Ear)</h3>
+                <p>Hearing loss, ear infections, tinnitus, microsurgery</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-nose service-icon"></i>
+                <h3>Rhinology (Nose)</h3>
+                <p>Sinusitis, polyps, septoplasty, allergy</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-throat service-icon"></i>
+                <h3>Laryngology (Throat)</h3>
+                <p>Tonsillitis, voice disorders, swallowing issues</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-child service-icon"></i>
+                <h3>Pediatric ENT</h3>
+                <p>Ear infections, tonsil/adenoid, hearing tests</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- conditions modern pills -->
+    <section id="conditions" class="conditions section">
+        <h2 class="section-title">Common <span>Conditions</span></h2>
+        <div class="conditions-grid">
+            <div class="condition-item"><i class="fas fa-ear-deaf"></i> Hearing Loss</div>
+            <div class="condition-item"><i class="fas fa-head-side-cough"></i> Chronic Sinusitis</div>
+            <div class="condition-item"><i class="fas fa-nose"></i> Nasal Polyps</div>
+            <div class="condition-item"><i class="fas fa-bug"></i> Ear Infections</div>
+            <div class="condition-item"><i class="fas fa-throat"></i> Tonsillitis</div>
+            <div class="condition-item"><i class="fas fa-dizzy"></i> Vertigo</div>
+            <div class="condition-item"><i class="fas fa-allergies"></i> Allergies</div>
+            <div class="condition-item"><i class="fas fa-microphone-alt"></i> Voice Problems</div>
+        </div>
+    </section>
+
+    <!-- stats modern -->
+    <section class="section">
+        <div class="stats-modern">
+            <div class="stat-item">
+                <div class="stat-number">16+</div>
+                <div class="stat-label">Years Experience</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">22k+</div>
+                <div class="stat-label">Patients Treated</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">4.9★</div>
+                <div class="stat-label">Google Rating</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- testimonials / reviews -->
+    <section id="reviews" class="testimonials section">
+        <h2 class="section-title">Patient <span>Stories</span></h2>
+        <div class="testi-grid">
+            <div class="testi-card">
+                <i class="fas fa-quote-left"></i>
+                <p>"Dr. Azam is simply the best ENT doctor in Chakwal. He solved my sinus issue that I had for years."</p>
+                <div class="testi-footer">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&auto=format&fit=crop" alt="patient" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%22%20height%3D%22100%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2250%22%20fill%3D%22%23FF6B5C%22%2F%3E%3C%2Fsvg%3E'">
+                    <div><strong>Imran Khan</strong><br>Chakwal</div>
+                </div>
+            </div>
+            <div class="testi-card">
+                <i class="fas fa-quote-left"></i>
+                <p>"My daughter's hearing improved after treatment. Very caring and professional."</p>
+                <div class="testi-footer">
+                    <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&auto=format&fit=crop" alt="patient" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%22%20height%3D%22100%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2250%22%20fill%3D%22%23FF6B5C%22%2F%3E%3C%2Fsvg%3E'">
+                    <div><strong>Sadia Bibi</strong><br>Talagang</div>
+                </div>
+            </div>
+            <div class="testi-card">
+                <i class="fas fa-quote-left"></i>
+                <p>Modern clinic, advanced equipment. Highly recommend for any ENT problem.</p>
+                <div class="testi-footer">
+                    <img src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?w=100&auto=format&fit=crop" alt="patient" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22100%22%20height%3D%22100%22%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2250%22%20r%3D%2250%22%20fill%3D%22%23FF6B5C%22%2F%3E%3C%2Fsvg%3E'">
+                    <div><strong>Ahmed Raza</strong><br>Kallar Kahar</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- contact modern glass -->
+    <section id="contact" class="section">
+        <h2 class="section-title">Visit <span>ENT Clinic</span></h2>
+        <div class="contact-row">
+            <div class="contact-info">
+                <div class="info-line"><i class="fas fa-map-pin"></i> Main Bazar, near City Hospital, Chakwal</div>
+                <div class="info-line"><i class="fas fa-phone-alt"></i> +92 336 789 1234</div>
+                <div class="info-line"><i class="fab fa-whatsapp"></i> +92 336 789 1234</div>
+                <div class="info-line"><i class="fas fa-clock"></i> Mon–Sat: 5pm–9pm | Sun: 10am–1pm</div>
+                <div class="map-placeholder"><i class="fas fa-map-marked-alt"></i> Google Map Location (Chowk City Hospital)</div>
+            </div>
+            <div class="contact-form">
+                <form>
+                    <div class="form-group"><input type="text" placeholder="Full Name"></div>
+                    <div class="form-group"><input type="text" placeholder="Phone Number"></div>
+                    <div class="form-group"><textarea rows="4" placeholder="Your message / appointment date..."></textarea></div>
+                    <button class="submit-btn"><i class="fas fa-paper-plane"></i> Book Now</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- rating extra -->
+    <section class="section" style="text-align:center; background:white; border-radius:4rem; padding:2rem; margin:2rem 0;">
+        <h3 style="color:var(--primary-deep);">Trusted by thousands ⭐ 4.9</h3>
+        <p style="color:#3D7EA6;">Best ENT Specialist in Chakwal</p>
+    </section>
+</main>
+
+<!-- footer modern -->
+<footer class="footer">
+    <div class="footer-grid" style="display:flex; flex-wrap:wrap; justify-content:space-between;">
+        <div>
+            <h3 style="color:#FF6B5C;">Dr. Azam ENT</h3>
+            <p>Top ENT Doctor in Chakwal</p>
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-whatsapp"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+        <div>
+            <h4 style="color:#FF6B5C;">Quick links</h4>
+            <p><a href="#home" style="color:#ddd;">Home</a></p>
+            <p><a href="#about" style="color:#ddd;">Doctor</a></p>
+            <p><a href="#services" style="color:#ddd;">Services</a></p>
+        </div>
+        <div>
+            <h4 style="color:#FF6B5C;">Emergency</h4>
+            <p>📞 +92 336 7891234</p>
+        </div>
+    </div>
+    <div class="footer-bottom" style="text-align:center; border-top:1px solid #306380; padding-top:2rem; margin-top:2rem;">
+        <p>© 2025 Dr. Muhammad Azam Samore ENT Clinic, Chakwal. All rights reserved.</p>
+    </div>
+</footer>
+
+<!-- mobile menu script -->
+<script>
+    const toggle = document.getElementById('menuToggle');
+    const menu = document.getElementById('navMenu');
+    toggle.addEventListener('click', () => {
+        menu.classList.toggle('active');
+        const icon = toggle.querySelector('i');
+        icon.classList.toggle('fa-bars');
+        icon.classList.toggle('fa-times');
+    });
+    document.querySelectorAll('#navMenu a').forEach(link => {
+        link.addEventListener('click', () => {
+            menu.classList.remove('active');
+            toggle.querySelector('i').classList.add('fa-bars');
+            toggle.querySelector('i').classList.remove('fa-times');
+        });
+    });
+</script>
+</body>
+</html>
